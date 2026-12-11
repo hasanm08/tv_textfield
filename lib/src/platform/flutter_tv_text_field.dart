@@ -268,7 +268,8 @@ TvTextFieldImplementation resolveTvTextFieldImplementation(
   }
 
   final info = TvTextFieldPlatform.info;
-  if (defaultTargetPlatform == TargetPlatform.android) {
+  if (!info.isTelevision) return TvTextFieldImplementation.flutter;
+  if (defaultTargetPlatform == TargetPlatform.android && info.isAndroidTv) {
     return TvTextFieldImplementation.androidNative;
   }
   if (defaultTargetPlatform == TargetPlatform.iOS && info.isTvOS) {
